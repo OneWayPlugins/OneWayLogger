@@ -1,0 +1,124 @@
+# ==========================================
+# OneWayLogger Language File
+# Supports MiniMessage format.
+#
+# Common placeholders available to ALL log types:
+#   {time}        - Timestamp of the event
+#   {player_name} - Player name
+#   {player_uuid} - Player UUID
+#   {world}       - World name
+#   {x}, {y}, {z} - Coordinates
+#   {location}    - Shorthand "x, y, z"
+#   {dimension}   - overworld / the_nether / the_end
+#   {biome}       - Biome key (e.g. plains, desert, deep_dark)
+#   {gamemode}    - survival / creative / adventure / spectator
+#   {level}       - Player XP level
+#   {health}      - Current health
+#   {max_health}  - Max health
+#   {food}        - Food level (0-20)
+#   {exp}         - XP progress (0.00-1.00)
+# ==========================================
+
+prefix: "<gray>[<gold>OWLog</gold>]</gray> "
+
+# Help command
+help:
+  header: "<gold>===== OneWayLogger Help =====</gold>"
+  entry: "<yellow>/{command}</yellow> <gray>-</gray> <white>{description}</white>"
+  footer: "<gold>============================</gold>"
+
+# Search command
+search:
+  usage: "<red>Usage: /owlog search <type> <player> [time-range] [page]</red>"
+  no-results: "<yellow>No logs found matching your criteria.</yellow>"
+  header: "<gold>===== {type} logs for {player} (Page {page}/{max_page}) =====</gold>"
+  entry:
+    chat: |
+      <gray>[{time}]</gray> <white>{player_name}</white> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Biome:</gray> <green>{biome}</green> <gray>| GM:</gray> <yellow>{gamemode}</yellow>
+       <gray>Message:</gray> <aqua>{message}</aqua>
+    command: |
+      <gray>[{time}]</gray> <white>{player_name}</white> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| GM:</gray> <yellow>{gamemode}</yellow>
+       <gray>Command:</gray> <aqua>{command}</aqua>
+    join: |
+      <gray>[{time}]</gray> <green>{player_name} joined</green> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| First Join:</gray> <yellow>{first_join}</yellow> <gray>| IP:</gray> <white>{ip}</white>
+       <gray>GM:</gray> <yellow>{gamemode}</yellow> <gray>| Level:</gray> <gold>{level}</gold> <gray>| HP:</gray> <red>{health}/{max_health}</red>
+    quit: |
+      <gray>[{time}]</gray> <red>{player_name} left</red> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Play Time:</gray> <yellow>{play_time_hours}h</yellow>
+       <gray>GM:</gray> <yellow>{gamemode}</yellow> <gray>| Level:</gray> <gold>{level}</gold> <gray>| HP:</gray> <red>{health}/{max_health}</red>
+    death: |
+      <gray>[{time}]</gray> <red>{player_name} died</red> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Biome:</gray> <green>{biome}</green>
+       <gray>Cause:</gray> <red>{cause}</red> <gray>| Killer:</gray> <yellow>{killer}</yellow> <gray>({killer_type})</gray>
+       <gray>Weapon:</gray> <yellow>{weapon}</yellow> <gray>| Damage:</gray> <red>{damage}</red> <gray>| Drops:</gray> <white>{drops_count} items, {dropped_exp} XP</white>
+       <gray>Message:</gray> <italic><red>{death_message}</red></italic>
+    block_break: |
+      <gray>[{time}]</gray> <white>{player_name} broke</white> <yellow>{block}</yellow> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Biome:</gray> <green>{biome}</green>
+       <gray>Tool:</gray> <yellow>{tool}</yellow> <gray>| XP Drop:</gray> <green>{exp_drop}</green> <gray>| GM:</gray> <yellow>{gamemode}</yellow>
+    block_place: |
+      <gray>[{time}]</gray> <white>{player_name} placed</white> <yellow>{block}</yellow> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Biome:</gray> <green>{biome}</green>
+       <gray>Placed Against:</gray> <yellow>{placed_against}</yellow> <gray>| GM:</gray> <yellow>{gamemode}</yellow>
+    container_open: |
+      <gray>[{time}]</gray> <white>{player_name} opened</white> <yellow>{container}</yellow> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Title:</gray> <white>{container_title}</white>
+       <gray>Size:</gray> <yellow>{container_size} slots</yellow> <gray>| Items:</gray> <white>{item_count}</white> <gray>| GM:</gray> <yellow>{gamemode}</yellow>
+    container_close: |
+      <gray>[{time}]</gray> <white>{player_name} closed</white> <yellow>{container}</yellow> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Items Left:</gray> <white>{item_count}</white>
+    private_message: |
+      <gray>[{time}]</gray> <white>{player_name}</white> <gray>-></gray> <white>{recipient}</white> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Via:</gray> <yellow>{trigger_command}</yellow>
+       <gray>Message:</gray> <light_purple>{message}</light_purple>
+    sign: |
+      <gray>[{time}]</gray> <white>{player_name} edited sign</white> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Type:</gray> <yellow>{sign_type}</yellow> <gray>| Biome:</gray> <green>{biome}</green>
+       <gray>Text:</gray> <aqua>{lines}</aqua>
+    advancement: |
+      <gray>[{time}]</gray> <white>{player_name} earned</white> <green>{advancement}</green> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>Pos:</gray> <aqua>{location}</aqua> <gray>| Criteria:</gray> <yellow>{criteria_count}</yellow>
+       <gray>Level:</gray> <gold>{level}</gold> <gray>| GM:</gray> <yellow>{gamemode}</yellow>
+    tpa_teleport: |
+      <gray>[{time}]</gray> <white>{teleported_player} teleported</white> <dark_gray>({dimension}, {world})</dark_gray>
+       <gray>From:</gray> <aqua>{location}</aqua> <gray>-> To:</gray> <aqua>{dest_x}, {dest_y}, {dest_z} ({dest_world})</aqua>
+       <gray>Requester:</gray> <yellow>{requester_name}</yellow> <gray>| Receiver:</gray> <yellow>{receiver_name}</yellow>
+       <gray>GM:</gray> <yellow>{gamemode}</yellow> <gray>| HP:</gray> <red>{health}/{max_health}</red>
+  footer: "<gray>Use /owlog search {type} {player} {time_arg}<next_page> for next page</gray>"
+
+# Types command
+types:
+  header: "<gold>===== Available Log Types =====</gold>"
+  entry: "<yellow>{type}</yellow> <gray>- {status}</gray>"
+  enabled: "<green>enabled</green>"
+  disabled: "<red>disabled</red>"
+
+# Stats command
+stats:
+  header: "<gold>===== Log Statistics{player_section} =====</gold>"
+  player-section: " for {player}"
+  entry: "<yellow>{type}</yellow><gray>:</gray> <white>{count}</white>"
+  total: "<gold>Total:</gold> <white>{count}</white>"
+
+# Purge command
+purge:
+  usage: "<red>Usage: /owlog purge <type> <days></red>"
+  confirm: "<yellow>Purging {type} logs older than {days} days...</yellow>"
+  success: "<green>Successfully purged {count} log entries.</green>"
+
+# Reload command
+reload:
+  success: "<green>Configuration and language files reloaded successfully.</green>"
+
+# Errors
+error:
+  unknown-command: "<red>Unknown subcommand. Use /owlog help for available commands.</red>"
+  unknown-type: "<red>Unknown log type '{type}'. Use /owlog types for available types.</red>"
+  player-not-found: "<red>Player '{player}' not found.</red>"
+  invalid-number: "<red>'{value}' is not a valid number.</red>"
+  invalid-time: "<red>'{value}' is not a valid time range. Use formats like 1h, 7d, 30m.</red>"
+  no-permission: "<red>You do not have permission to use this command.</red>"
+  database-error: "<red>A database error occurred. Please contact an administrator.</red>"

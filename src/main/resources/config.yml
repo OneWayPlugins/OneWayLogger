@@ -1,0 +1,129 @@
+# ==========================================
+# OneWayLogger Configuration
+# ==========================================
+
+# Storage settings
+storage:
+  # Type: "sqlite" or "mysql"
+  type: sqlite
+
+  # SQLite settings (only used when type is "sqlite")
+  sqlite:
+    file: "logs.db"
+
+  # MySQL settings (only used when type is "mysql")
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "oneWayLogger"
+    username: "root"
+    password: "password"
+    # HikariCP pool settings
+    pool:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+# Async write buffer settings
+buffer:
+  # Maximum entries per batch insert
+  batch-size: 50
+  # How often to flush the buffer to database (milliseconds)
+  flush-interval: 5000
+
+# Auto-purge old logs
+auto-purge:
+  enabled: false
+  # Run purge check every N minutes
+  interval-minutes: 1440
+  # Per-type retention in days (0 = never purge)
+  retention:
+    chat: 30
+    command: 30
+    join: 60
+    quit: 60
+    death: 30
+    block_break: 14
+    block_place: 14
+    container_open: 14
+    container_close: 14
+    private_message: 30
+    sign: 60
+    advancement: 0
+    tpa_teleport: 30
+
+# Pagination
+pagination:
+  page-size: 10
+
+# ==========================================
+# Module Settings
+# ==========================================
+modules:
+  chat:
+    enabled: true
+
+  command:
+    enabled: true
+    # Commands to ignore (never logged)
+    ignored-commands:
+      - "/login"
+      - "/register"
+      - "/l"
+
+  connection:
+    enabled: true
+    # Whether to log player IP address on join
+    log-ip: false
+
+  death:
+    enabled: true
+
+  block:
+    enabled: true
+    # Only log these block types (empty = log all)
+    whitelist: []
+    # Never log these block types
+    blacklist:
+      - "GRASS_BLOCK"
+      - "DIRT"
+      - "COBBLESTONE"
+      - "STONE"
+      - "NETHERRACK"
+
+  container:
+    enabled: true
+    # Container types to log (empty = log all)
+    tracked-types:
+      - "CHEST"
+      - "ENDER_CHEST"
+      - "SHULKER_BOX"
+      - "BARREL"
+      - "HOPPER"
+      - "DROPPER"
+      - "DISPENSER"
+
+  private-message:
+    enabled: true
+    # Commands treated as private messages
+    trigger-commands:
+      - "/msg"
+      - "/tell"
+      - "/w"
+      - "/r"
+      - "/reply"
+      - "/whisper"
+
+  sign:
+    enabled: true
+
+  advancement:
+    enabled: true
+    # Whether to log recipe unlocks (can be spammy)
+    log-recipes: false
+
+  # Requires OneWayTPA plugin (soft-dependency)
+  tpa:
+    enabled: true
