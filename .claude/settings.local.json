@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "WebFetch(domain:docs.papermc.io)",
+      "Bash(.\\\\gradlew.bat shadowJar:*)",
+      "Bash(cmd /c:*)",
+      "Bash(gradle wrapper:*)",
+      "Bash(\"C:\\\\Users\\\\lucas\\\\Documents\\\\source\\\\OneWayLogger\\\\gradlew.bat\" --project-dir \"C:\\\\Users\\\\lucas\\\\Documents\\\\source\\\\OneWayLogger\" shadowJar)",
+      "Bash(\"C:\\\\Users\\\\lucas\\\\Documents\\\\source\\\\OneWayLogger\\\\gradlew.bat\" --project-dir \"C:\\\\Users\\\\lucas\\\\Documents\\\\source\\\\OneWayLogger\" clean shadowJar)",
+      "Bash(./gradlew build:*)",
+      "Bash(java -version:*)",
+      "Bash(./gradlew wrapper:*)",
+      "Bash(where java:*)",
+      "Bash(cmd.exe /c 'dir \"\"C:\\\\Program Files\\\\Eclipse Adoptium\"\"')",
+      "Bash(cmd.exe /c 'dir \"\"C:\\\\Program Files\\\\Java\"\"')",
+      "Bash(powershell -Command \"Get-ChildItem ''C:\\\\Program Files\\\\Eclipse Adoptium'' -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem ''C:\\\\Program Files\\\\Java'' -ErrorAction SilentlyContinue | Select-Object Name\")",
+      "WebFetch(domain:gradleup.com)",
+      "WebFetch(domain:plugins.gradle.org)"
+    ]
+  }
+}
